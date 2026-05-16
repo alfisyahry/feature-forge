@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feature-forge"
+version = "0.1.0"
+description = "Automated feature engineering toolkit for machine learning datasets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "alfisyahry", email = "alwiaf10@gmail.com"}]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "jinja2>=3.1",
+    "polars>=0.20",
+    "pandas>=2.0",
+    "scikit-learn>=1.4",
+]
+
+[project.scripts]
+feature-forge = "feature_forge.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
